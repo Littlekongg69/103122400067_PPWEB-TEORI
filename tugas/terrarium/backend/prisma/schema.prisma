@@ -1,0 +1,26 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Biome {
+  amazon
+  cloud
+  spiny
+  peat
+}
+
+model Enclosure {
+  id              Int      @id @default(autoincrement())
+  name            String   @unique @db.Citext
+  type            Biome
+  temperature     Float
+  humidity        Float
+  isMistingActive Boolean
+  lastMaintenance String
+  inhabitants     String[] @default([])
+}

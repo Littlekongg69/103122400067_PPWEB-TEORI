@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: terrarium
+      POSTGRES_USER: terrarium
+      POSTGRES_PASSWORD: terrarium_local
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - terrarium_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U terrarium -d terrarium"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  terrarium_data:
